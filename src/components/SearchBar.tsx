@@ -17,7 +17,7 @@ export function requestSearch() {
   pending = true;
 }
 
-export function SearchBar({ value, onChange, variant }: { value: string; onChange: (v: string) => void; variant: "mobile" | "desktop" }) {
+export function SearchBar({ value, onChange, variant, onSubmit }: { value: string; onChange: (v: string) => void; variant: "mobile" | "desktop"; onSubmit?: () => void }) {
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -39,6 +39,7 @@ export function SearchBar({ value, onChange, variant }: { value: string; onChang
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => e.key === "Enter" && onSubmit?.()}
         aria-label="Buscar productos por nombre o categoría"
         placeholder="Buscar productos o categorías"
         enterKeyHint="search"

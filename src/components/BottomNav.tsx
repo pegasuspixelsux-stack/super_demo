@@ -20,7 +20,7 @@ export function BottomNav() {
 
   const items = [
     { label: "Inicio", href: "/", icon: House, active: pathname === "/" },
-    { label: "Catálogo", href: "/#catalogo", icon: LayoutGrid, active: false },
+    { label: "Catálogo", href: "/productos", icon: LayoutGrid, active: pathname === "/productos" },
   ];
   const trailing = [
     { label: "Pedidos", href: admin ? "/dashboard?tab=orders" : "/pedidos", icon: ReceiptText, active: pathname === "/pedidos" },
@@ -53,7 +53,7 @@ export function BottomNav() {
             className={`${tone(false)} w-full`}
             onClick={() => {
               // Enfocar dentro del gesto para que iOS abra el teclado.
-              if (pathname === "/") focusSearch();
+              if (pathname === "/" || pathname === "/productos") focusSearch();
               else {
                 requestSearch();
                 router.push("/");

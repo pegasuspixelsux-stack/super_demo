@@ -10,13 +10,15 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@remotion/player": "^4.0.549",
     "firebase": "^13.4.0",
     "framer-motion": "^15.0.2",
     "lucide-react": "^1.89.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "read-excel-file": "^9.3.25"
+    "read-excel-file": "^9.3.25",
+    "remotion": "^4.0.549"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

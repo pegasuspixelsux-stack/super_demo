@@ -221,16 +221,25 @@ button {
   pointer-events: none;
   background: linear-gradient(180deg, var(--brand-deep) 4rem, transparent);
 }
-.topbar[data-home="true"][data-scrolled="false"] {
-  color: var(--white);
-  border-bottom-color: transparent;
+/* En móvil el fondo del inicio es blanco con un degradado amarillo suave arriba y la barra en texto oscuro. */
+@media (max-width: 767px) {
+  .home-tint {
+    height: 22rem;
+    background: linear-gradient(180deg, #fff6c9, #fffbe6 45%, transparent);
+  }
 }
-.topbar[data-home="true"] :focus-visible {
-  outline-color: var(--white);
-}
-.topbar[data-home="true"][data-scrolled="false"] [data-testid="cart-count"] {
-  background: var(--white);
-  color: var(--brand-deep);
+@media (min-width: 768px) {
+  .topbar[data-home="true"][data-scrolled="false"] {
+    color: var(--white);
+    border-bottom-color: transparent;
+  }
+  .topbar[data-home="true"] :focus-visible {
+    outline-color: var(--white);
+  }
+  .topbar[data-home="true"][data-scrolled="false"] [data-testid="cart-count"] {
+    background: var(--white);
+    color: var(--brand-deep);
+  }
 }
 /* El buscador queda fijo bajo la barra y toma su mismo verde al desplazarse. */
 .search-dock {
@@ -302,4 +311,10 @@ body:has(.topbar[data-scrolled="true"]) .search-dock {
   background-image:
     radial-gradient(ellipse at top left, var(--corner-shade), transparent 55%),
     radial-gradient(ellipse at bottom left, var(--shade-22), transparent 45%);
+}
+
+/* Cajas de oferta (móvil): color sólido con un brillo suave que nace en la esquina superior derecha. */
+.offer-tile {
+  background-color: var(--tile);
+  background-image: radial-gradient(circle at 100% 0%, var(--white-22, rgb(255 255 255 / 0.22)), transparent 65%);
 }

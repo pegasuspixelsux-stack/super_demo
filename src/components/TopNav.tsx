@@ -21,7 +21,7 @@ function useActiveSection(enabled: boolean) {
   const [active, setActive] = useState("");
   useEffect(() => {
     if (!enabled) return;
-    const sections = navLinks.flatMap((l) => document.getElementById(l.href.slice(2)) ?? []);
+    const sections = navLinks.filter((l) => l.href.startsWith("/#")).flatMap((l) => document.getElementById(l.href.slice(2)) ?? []);
     const seen = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
