@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { categories } from "@/data/products";
-import { ProductsPage } from "@/components/ProductsPage";
+import { Suspense } from "react";
+import { ProductsFromUrl } from "@/components/ProductsPage";
 
 export const metadata: Metadata = { title: "Productos | Supermercado Demo" };
 
-export default async function Productos({ searchParams }: { searchParams: Promise<{ categoria?: string; q?: string }> }) {
-  const { categoria, q } = await searchParams;
-  const category = categories.find((c) => c === categoria) ?? "Todos";
-  // key: al llegar con otra categoría o búsqueda se reinicia el estado.
-  return <ProductsPage key={`${category}|${q ?? ""}`} initialCategory={category} initialQuery={q ?? ""} />;
+export default function Productos() {
+  // La categoría y la búsqueda se leen en el navegador: así la página se prerenderiza.
+  return (
+    <Suspense fallback={<div className="min-h-[70vh]" />}>
+      <ProductsFromUrl />
+    </Suspense>
+  );
 }

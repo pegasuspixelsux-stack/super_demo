@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { categories } from "@/data/products";
 import { Catalog } from "@/components/Catalog";
 import { CategoryPills } from "@/components/CategoryPills";
 import { Footer } from "@/components/Footer";
@@ -32,4 +34,12 @@ export function ProductsPage({ initialCategory, initialQuery }: { initialCategor
       <Footer />
     </>
   );
+}
+
+/** Lee ?categoria= y ?q= de la dirección; al cambiarlos se reinicia el estado. */
+export function ProductsFromUrl() {
+  const params = useSearchParams();
+  const category = categories.find((c) => c === params.get("categoria")) ?? "Todos";
+  const query = params.get("q") ?? "";
+  return <ProductsPage key={`${category}|${query}`} initialCategory={category} initialQuery={query} />;
 }
