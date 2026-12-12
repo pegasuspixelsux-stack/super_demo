@@ -1,7 +1,8 @@
 import { AbsoluteFill, Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 
-export const SQUARE = { width: 600, height: 600, fps: 30, frames: 240 } as const;
-export const BANNER = { width: 1200, height: 600, fps: 30, frames: 240 } as const;
+/** `cycle`: cuadros de una vuelta del fondo. `frames` es largo para que la entrada ocurra una sola vez. */
+export const SQUARE = { width: 600, height: 600, fps: 30, cycle: 240, frames: 240 * 120 } as const;
+export const BANNER = { width: 1200, height: 600, fps: 30, cycle: 240, frames: 240 * 120 } as const;
 
 const TAU = Math.PI * 2;
 
@@ -9,12 +10,11 @@ const TAU = Math.PI * 2;
 export function CategoryFlyer({ image, title, text, color, wide = false, banner = false }: { image: string; title: string; text?: string; color: string; wide?: boolean; banner?: boolean }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const t = (frame / SQUARE.frames) * TAU;
+  const t = (frame / SQUARE.cycle) * TAU;
   const enter = (delay: number) => spring({ frame: frame - delay, fps, config: { damping: 16, stiffness: 90 } });
   const product = enter(6);
   const heading = enter(14);
   const body = enter(22);
-  const fade = interpolate(frame, [SQUARE.frames - 14, SQUARE.frames - 1], [1, 0], { extrapolateLeft: "clamp" });
 
   return (
     <AbsoluteFill
@@ -42,7 +42,7 @@ export function CategoryFlyer({ image, title, text, color, wide = false, banner 
           }}
         />
       ))}
-      <div style={{ opacity: fade }}>
+      <div>
         <Img
           src={image}
           style={{
@@ -53,11 +53,11 @@ export function CategoryFlyer({ image, title, text, color, wide = false, banner 
             transform: `translate(${(1 - product) * 120}px, ${12 * Math.sin(t * 2)}px) rotate(${3 * Math.sin(t * 2 + 1)}deg) scale(${0.7 + 0.3 * product})`,
           }}
         />
-        <div style={{ position: "absolute", left: banner ? 54 : 55, top: banner ? 54 : 55, fontSize: banner ? 100 : 84, fontWeight: 700, lineHeight: 1, textShadow: "0 2px 14px rgba(0,0,0,0.45)", opacity: heading, transform: `translateX(${(1 - heading) * -80}px)` }}>
+        <div style={{ position: "absolute", left: banner ? 54 : 55, top: banner ? 54 : 55, fontSize: banner ? 80 : 64, fontWeight: 500, lineHeight: 1, textShadow: "0 2px 14px rgba(0,0,0,0.45)", opacity: heading, transform: `translateX(${(1 - heading) * -80}px)` }}>
           {title}
         </div>
         {text && (
-          <div style={{ position: "absolute", left: banner ? 54 : 55, top: banner ? 172 : 155, width: banner ? 520 : 300, fontSize: banner ? 40 : 34, lineHeight: 1.25, fontWeight: 400, textShadow: "0 2px 12px rgba(0,0,0,0.5)", opacity: body, transform: `translateY(${(1 - body) * 24}px)` }}>
+          <div style={{ position: "absolute", left: banner ? 54 : 55, top: banner ? 150 : 130, width: banner ? 520 : 300, fontSize: banner ? 40 : 34, lineHeight: 1.25, fontWeight: 400, textShadow: "0 2px 12px rgba(0,0,0,0.5)", opacity: body, transform: `translateY(${(1 - body) * 24}px)` }}>
             {text}
           </div>
         )}

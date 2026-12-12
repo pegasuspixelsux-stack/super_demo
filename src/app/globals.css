@@ -19,6 +19,8 @@
   --deep-dark: #17581f;
   --sun: #ffd43b;
   --deep-glass-94: rgb(29 107 40 / 0.94);
+  --yellow: #ffff00;
+  --yellow-glass-94: rgb(255 255 0 / 0.94);
   --deep-glass-95: rgb(29 107 40 / 0.95);
   --deep-shadow: rgb(20 70 30 / 0.45);
   --white-97: rgb(255 255 255 / 0.97);
@@ -225,7 +227,7 @@ button {
 @media (max-width: 767px) {
   .home-tint {
     height: 22rem;
-    background: linear-gradient(180deg, #fff6c9, #fffbe6 45%, transparent);
+    background: linear-gradient(180deg, var(--yellow), rgb(255 255 0 / 0.35) 45%, transparent);
   }
 }
 @media (min-width: 768px) {
@@ -246,26 +248,19 @@ button {
   transition: background-color 200ms ease;
 }
 body:has(.topbar[data-scrolled="true"]) .search-dock {
-  background: var(--brand-deep);
-  box-shadow: 0 0 0 100vmax var(--brand-deep);
+  background: var(--yellow);
+  box-shadow: 0 0 0 100vmax var(--yellow);
   clip-path: inset(0 -100vmax);
 }
 .topbar[data-scrolled="true"] {
-  color: var(--white);
-  background-color: var(--deep-glass-94);
+  color: var(--text-primary);
+  background-color: var(--yellow-glass-94);
   border-bottom-color: transparent;
   backdrop-filter: blur(20px) saturate(180%);
-}
-.topbar[data-scrolled="true"] :focus-visible {
-  outline-color: var(--white);
 }
 .topbar [data-testid="cart-count"] {
   background: var(--brand-deep);
   color: var(--white);
-}
-.topbar[data-scrolled="true"] [data-testid="cart-count"] {
-  background: var(--white);
-  color: var(--brand-deep);
 }
 
 /* ── Materiales translúcidos: solo para la capa flotante ────── */
@@ -286,7 +281,10 @@ body:has(.topbar[data-scrolled="true"]) .search-dock {
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .topbar[data-scrolled="true"],
+  .topbar[data-scrolled="true"] {
+    background: var(--yellow);
+    backdrop-filter: none;
+  }
   .glass-brand {
     background: var(--brand-deep);
     backdrop-filter: none;

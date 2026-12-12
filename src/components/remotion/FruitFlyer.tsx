@@ -1,6 +1,7 @@
-import { AbsoluteFill, Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, spring, useCurrentFrame, useVideoConfig } from "remotion";
 
-export const FLYER = { width: 1200, height: 600, fps: 30, frames: 240 } as const;
+/** El movimiento de fondo se repite cada `cycle` cuadros; la duración es larga para que la entrada ocurra una sola vez. */
+export const FLYER = { width: 1200, height: 600, fps: 30, cycle: 240, frames: 240 * 120 } as const;
 
 const TAU = Math.PI * 2;
 
@@ -8,7 +9,7 @@ const TAU = Math.PI * 2;
 export function FruitFlyer({ image }: { image: string }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const t = (frame / FLYER.frames) * TAU; // una vuelta completa por ciclo: el fondo empalma sin saltos.
+  const t = (frame / FLYER.cycle) * TAU; // una vuelta completa por ciclo: el fondo empalma sin saltos.
 
   const angle = 150 + 28 * Math.sin(t);
   const glowX = 72 + 9 * Math.cos(t);
@@ -19,8 +20,6 @@ export function FruitFlyer({ image }: { image: string }) {
   const fruit = enter(6);
   const kicker = enter(10);
   const title = enter(16);
-  // Fundido al final para que el reinicio del ciclo no corte de golpe.
-  const fade = interpolate(frame, [FLYER.frames - 14, FLYER.frames - 1], [1, 0], { extrapolateLeft: "clamp" });
 
   return (
     <AbsoluteFill
@@ -49,7 +48,7 @@ export function FruitFlyer({ image }: { image: string }) {
         />
       ))}
 
-      <div style={{ opacity: fade }}>
+      <div>
         <Img
           src={image}
           style={{
@@ -64,11 +63,11 @@ export function FruitFlyer({ image }: { image: string }) {
           }}
         />
 
-        <div style={{ position: "absolute", left: 54, top: 44 }}>
+        <div style={{ position: "absolute", left: 54, top: 100 }}>
           <div style={{ fontSize: 30, letterSpacing: 8, textTransform: "uppercase", fontWeight: 600, opacity: kicker, transform: `translateX(${(1 - kicker) * -60}px)` }}>
             Ofertas de la semana
           </div>
-          <div style={{ marginTop: 14, fontSize: 100, lineHeight: 1, fontWeight: 700, opacity: title, transform: `translateX(${(1 - title) * -90}px)` }}>
+          <div style={{ marginTop: 14, fontSize: 80, lineHeight: 1.05, fontWeight: 500, opacity: title, transform: `translateX(${(1 - title) * -90}px)` }}>
             Frutas
             <br />y Verduras
           </div>

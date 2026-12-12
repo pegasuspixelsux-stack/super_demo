@@ -90,15 +90,14 @@ function FlyerBox({ category, text, wide, banner, onShop }: { category: Category
           initialFrame={still ? 90 : 0}
           autoPlay={!still}
           initiallyMuted
-          loop
-          controls={false}
+            controls={false}
           clickToPlay={false}
           acknowledgeRemotionLicense
           style={{ width: "100%", height: "100%" }}
         />
       )}
       <button type="button" tabIndex={-1} aria-hidden onClick={() => onShop(category)} className="absolute inset-0 rounded-3xl" />
-      <button type="button" onClick={() => onShop(category)} className="press absolute bottom-4 left-4 min-h-11 rounded-full bg-primary px-6 text-on-primary shadow-md transition-[transform,scale,box-shadow,background-color] duration-200 hover:scale-105 hover:bg-primary-hover hover:shadow-xl">
+      <button type="button" onClick={() => onShop(category)} className="press absolute bottom-4 left-4 min-h-11 rounded-full bg-primary px-6 text-on-primary shadow-md transition-[transform,scale,box-shadow,background-color] duration-200 hover:scale-105 hover:bg-primary-hover hover:shadow-xl !text-base !font-normal">
         Ver ofertas
       </button>
     </section>
