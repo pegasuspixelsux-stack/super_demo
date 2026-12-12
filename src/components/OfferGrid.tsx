@@ -56,7 +56,7 @@ function ProductSlider({ id, title, icon, items, offer = false }: { id: string; 
         <h2 id={id} className="flex items-center gap-2 text-2xl font-extrabold">{icon}{title}</h2>
         <Link href="/productos" className="shrink-0 font-semibold text-secondary underline underline-offset-4">Ver todas</Link>
       </div>
-      <ul className="no-scrollbar -mx-4 mt-3 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pt-2 pb-10 [&>li]:w-[calc((100vw-2rem-1.5rem)/2.5)] [&>li]:shrink-0 [&>li]:snap-start">
+      <ul className="no-scrollbar -mx-4 mt-3 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pt-2 pb-6 [&>li]:w-[calc((100vw-2rem-1.5rem)/2.5)] [&>li]:shrink-0 [&>li]:snap-start">
         {items.map((product) => (
           <ProductCard key={product.id} product={product} view="grid" offer={offer} />
         ))}
@@ -98,7 +98,7 @@ function FlyerBox({ category, text, wide, banner, onShop }: { category: Category
         />
       )}
       <button type="button" tabIndex={-1} aria-hidden onClick={() => onShop(category)} className="absolute inset-0 rounded-3xl" />
-      <button type="button" onClick={() => onShop(category)} className="press absolute bottom-4 left-4 min-h-11 rounded-2xl bg-primary px-5 text-on-primary hover:bg-primary-hover">
+      <button type="button" onClick={() => onShop(category)} className="press absolute bottom-4 left-4 min-h-11 rounded-full bg-primary px-6 text-on-primary shadow-md transition-[transform,scale,box-shadow,background-color] duration-200 hover:scale-105 hover:bg-primary-hover hover:shadow-xl">
         Ver ofertas
       </button>
     </section>

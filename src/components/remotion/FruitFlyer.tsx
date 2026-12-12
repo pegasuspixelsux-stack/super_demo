@@ -64,7 +64,7 @@ export function FruitFlyer({ image }: { image: string }) {
           }}
         />
 
-        <div style={{ position: "absolute", left: 54, top: 54 }}>
+        <div style={{ position: "absolute", left: 54, top: 44 }}>
           <div style={{ fontSize: 30, letterSpacing: 8, textTransform: "uppercase", fontWeight: 600, opacity: kicker, transform: `translateX(${(1 - kicker) * -60}px)` }}>
             Ofertas de la semana
           </div>

@@ -26,7 +26,7 @@ export const ProductCard = forwardRef<HTMLLIElement, { product: Product; view: V
     const { client, priceOf } = useWholesale();
     const price = priceOf(product);
     // Público: tachado solo si hay oferta. Mayorista: tachado el precio retail.
-    const struck = client ? (price.hasDiscount ? price.retailPrice : undefined) : product.was;
+    const struck = offer ? undefined : client ? (price.hasDiscount ? price.retailPrice : undefined) : product.was;
     // El número es lo que ya hay en el carrito de la presentación base.
     const quantity = lines.find((l) => l.key === product.id)?.quantity ?? 0;
     const list = view === "list";
